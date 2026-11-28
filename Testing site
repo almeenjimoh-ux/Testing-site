@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TESTING SITE— Game Top-Up Store</title>
+<meta name="description" content="TESTING SITE game credits and top-up store">
+<style>
+:root{
+  --bg:#07080d;--card:#10131c;--card2:#151925;--line:#252b3a;
+  --text:#f6f7fb;--muted:#9ba3b5;--pink:#ff1688;--purple:#7c4dff;
+  --green:#25d366;--danger:#ff5263;--gold:#ffca58;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:
+radial-gradient(circle at 10% 0%,rgba(255,22,136,.15),transparent 28%),
+radial-gradient(circle at 90% 20%,rgba(124,77,255,.12),transparent 30%),var(--bg);
+color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+.topbar{background:linear-gradient(90deg,#a40056,#ff1688,#7c4dff);padding:9px;text-align:center;font-size:12px;font-weight:800}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,8,13,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.navin{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:1000}
+.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 0 30px #ff168844;font-size:22px}
+.brand b{font-size:22px}.brand span{color:var(--pink)}
+.nav-actions{display:flex;gap:8px}.navbtn,.adminbtn{border:1px solid var(--line);background:var(--card);color:#fff;padding:10px 14px;border-radius:12px;font-weight:800}
+.adminbtn{color:#ff9bce;border-color:#ff168855}
+.hero{margin:34px 0 42px;border:1px solid var(--line);border-radius:30px;overflow:hidden;position:relative;background:
+linear-gradient(120deg,rgba(255,22,136,.17),rgba(124,77,255,.12)),var(--card)}
+.hero:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#ff168822;filter:blur(65px);right:-100px;top:-100px}
+.hero-inner{position:relative;z-index:1;padding:45px 38px;max-width:760px}
+.badge{display:inline-flex;padding:7px 11px;border-radius:999px;background:#ff168818;border:1px solid #ff168855;color:#ff75b8;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:clamp(36px,6vw,68px);line-height:.98;margin:17px 0}
+.gradient{background:linear-gradient(90deg,#fff,#ff63ae,#a98cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:650px}
+.features{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.feature{color:#dce0ea;font-size:12px;font-weight:800}.feature i{color:var(--green);font-style:normal}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:30px 0 17px}
+.section-head h2{margin:0;font-size:25px}.section-head p{margin:0;color:var(--muted);font-size:12px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;cursor:pointer}
+.game:hover{transform:translateY(-5px);border-color:#ff168877;box-shadow:0 18px 40px #0007}
+.game.active{border-color:var(--pink);box-shadow:0 0 0 2px #ff168833}
+.cover{height:175px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.78) 100%);pointer-events:none}
+.cover img{width:100%;height:100%;object-fit:cover;display:none}.cover.hasimg img{display:block}.cover.hasimg .covericon{display:none}
+.covericon{font-size:52px;filter:drop-shadow(0 8px 15px #0008);position:relative;z-index:1}
+.banner-title{position:absolute;left:13px;bottom:12px;z-index:2;font-weight:1000;font-size:18px;letter-spacing:.5px;text-shadow:0 3px 12px #000}
+.banner-sub{position:absolute;left:14px;bottom:3px;z-index:2;font-size:9px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#fff9}
+.cover-art{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;opacity:.9}
+.cover-art span{filter:drop-shadow(0 8px 18px #0009)}
+.hot{position:absolute;top:9px;right:9px;background:#0009;border:1px solid #fff3;padding:5px 7px;border-radius:8px;font-size:9px;font-weight:900}
+.gamebody{padding:13px}.gamebody b{display:block;font-size:14px}.gamebody small{display:block;color:var(--muted);margin-top:4px}
+.shop{display:none;margin-top:30px}.shop.show{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.pkg{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:left;color:#fff}
+.pkg:hover,.pkg.selected{border-color:var(--pink);background:#ff168812}
+.pkg b{display:block;font-size:15px}.pkg span{display:block;color:#ff76ba;font-weight:900;margin-top:7px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+label{font-size:12px;color:#cbd0dc;font-weight:800;display:block;margin-bottom:7px}
+input,select{width:100%;background:#0b0e15;border:1px solid var(--line);color:#fff;padding:13px;border-radius:12px;outline:none}
+input:focus,select:focus{border-color:var(--pink)}
+.orderbox{margin-top:20px;padding:18px;border-radius:17px;background:linear-gradient(90deg,#ff168814,#7c4dff10);border:1px solid #ff168844;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.orderbox small{color:var(--muted)}.orderbox b{display:block;margin-top:5px}
+.cta{border:0;border-radius:13px;padding:14px 20px;background:linear-gradient(90deg,var(--pink),#d100ff);color:#fff;font-weight:1000;box-shadow:0 10px 30px #ff168833}
+.notice{font-size:11px;color:#7f8799;margin-top:12px}
+.activity{margin-top:42px;overflow:hidden}.activity-list{display:flex;gap:12px;width:max-content;animation:activitySlide 24s linear infinite}.activity-list:hover{animation-play-state:paused}.activity-card{width:245px;flex:0 0 245px;display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);padding:13px;border-radius:15px}@keyframes activitySlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ff16881a;color:#ff75b8;font-weight:1000}
+.activity-card small{color:var(--muted);display:block;margin-top:3px}.activity-card b{font-size:12px}
+footer{margin-top:60px;padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:#000b;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:15px;z-index:50}
+.modal.open{display:flex}.modalbox{width:min(850px,100%);max-height:90vh;overflow:auto;background:#0d1018;border:1px solid var(--line);border-radius:22px}
+.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:#aaa;font-size:25px}
+.modalbody{padding:20px}.adminnav{display:flex;gap:7px;overflow:auto;margin-bottom:18px}.tab{border:1px solid var(--line);background:var(--card);color:#bbb;padding:9px 12px;border-radius:10px;font-weight:800;font-size:12px}.tab.on{color:#fff;border-color:var(--pink);background:#ff168815}
+.adminsection{display:none}.adminsection.on{display:block}
+.rows{display:grid;gap:9px}.row{display:grid;grid-template-columns:1.4fr .8fr 42px;gap:8px;align-items:center}
+.row button,.danger{border:1px solid #ff526344;background:#ff526314;color:#ff8792;border-radius:10px;padding:10px}
+.add{margin-top:10px;border:1px dashed #ff168866;background:#ff168810;color:#ff8bc5;border-radius:10px;padding:10px 14px;font-weight:800}
+.savebar{position:sticky;bottom:0;margin:20px -20px -20px;padding:15px 20px;background:#0d1018ee;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.hidden{display:none!important}
+@media(max-width:650px){.nav-actions .navbtn{display:none}.hero-inner{padding:30px 22px}.formgrid{grid-template-columns:1fr}.orderbox{align-items:stretch;flex-direction:column}.cta{width:100%}.games{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar">⚡ TOPUPZONE • Fast game top-ups • WhatsApp ordering available</div>
+
+<nav><div class="container navin">
+  <a class="brand" href="#"><div class="logo">⚡</div><div>TOPUP<span>ZONE</span></div></a>
+  <div class="nav-actions">
+    <button class="navbtn" onclick="document.getElementById('games').scrollIntoView()">Games</button>
+    <button class="navbtn" onclick="document.getElementById('activity').scrollIntoView()">Recent Orders</button>
+    <button class="adminbtn" onclick="openAdmin()">🔐 Admin</button>
+  </div>
+</div></nav>
+
+<main class="container">
+<section class="hero">
+ <div class="hero-inner">
+  <span class="badge">Nigeria gaming top-up store</span>
+  <h1>Top up your favourite games <span class="gradient">in one place.</span></h1>
+  <p>Choose a game, select your package, enter the required player information and send your order through WhatsApp.</p>
+  <div class="features"><span class="feature"><i>✓</i> Simple checkout</span><span class="feature"><i>✓</i> WhatsApp support</span><span class="feature"><i>✓</i> Nigerian prices</span></div>
+ </div>
+</section>
+
+<section id="games">
+ <div class="section-head"><h2>Choose your game</h2><p>Tap a game to see available packages</p></div>
+ <div id="gameGrid" class="games"></div>
+</section>
+
+<section id="shop" class="shop">
+ <div class="panel">
+  <div class="section-head"><div><p id="step">STEP 1</p><h2 id="gameTitle">Choose package</h2></div><button class="navbtn" onclick="clearSelection()">Change game</button></div>
+  <div id="packages" class="packages"></div>
+  <div class="formgrid">
+   <div><label>PLAYER / USER ID</label><input id="playerId" placeholder="Enter your in-game ID"></div>
+   <div><label>ZONE / SERVER (IF NEEDED)</label><input id="zoneId" placeholder="Optional"></div>
+  </div>
+  <div class="orderbox">
+   <div><small>ORDER SUMMARY</small><b id="summary">Select a package above</b><div id="paymentHint" class="notice"></div></div>
+   <button class="cta" onclick="orderWhatsApp()">💬 Order on WhatsApp</button>
+  </div>
+  <div class="notice">Never send your game password. TOPUPZONE only needs the player ID/details required by the selected game.</div>
+ </div>
+</section>
+
+<section id="activity" class="activity">
+ <div class="section-head"><h2>Recent activity</h2><p>Sample activity — replace with real orders when you have a backend</p></div>
+ <div id="activityList" class="activity-list"></div>
+</section>
+</main>
+
+<footer><div class="container"><b style="color:#fff">TOPUPZONE</b><br><br>Game names and trademarks belong to their respective owners.<br>© 2026 TOPUPZONE</div></footer>
+
+<!-- Admin -->
+<div id="adminModal" class="modal">
+ <div class="modalbox">
+  <div class="modalhead"><b>TOPUPZONE ADMIN</b><button class="close" onclick="closeAdmin()">×</button></div>
+  <div id="loginArea" class="modalbody">
+   <label>ADMIN PASSWORD</label><input id="adminPass" type="password" placeholder="Enter password">
+   <button class="cta" style="margin-top:12px;width:100%" onclick="loginAdmin()">Unlock Admin</button>
+   <p class="notice">Demo/static-site admin. This password is not a secure server-side login.</p>
+  </div>
+  <div id="adminArea" class="modalbody hidden">
+   <div class="adminnav">
+    <button class="tab on" onclick="adminTab('prices',this)">Prices</button>
+    <button class="tab" onclick="adminTab('gamesEdit',this)">Games & Images</button>
+    <button class="tab" onclick="adminTab('payment',this)">Payment Details</button>
+   </div>
+
+   <div id="prices" class="adminsection on">
+    <label>GAME</label><select id="adminGame" onchange="renderAdminPrices()"></select>
+    <div id="priceRows" class="rows" style="margin-top:14px"></div>
+    <button class="add" onclick="addPackage()">＋ Add package</button>
+   </div>
+
+   <div id="gamesEdit" class="adminsection">
+    <div id="gameRows" class="rows"></div>
+    <p class="notice">Paste a custom banner image URL for any game. Leave it empty to use the built-in banner artwork. Recommended banner shape: 16:9.</p>
+   </div>
+
+   <div id="payment" class="adminsection">
+    <div class="formgrid">
+      <div><label>BANK / PAYMENT NAME</label><input id="payName" placeholder="Your business/payment name"></div>
+      <div><label>ACCOUNT NUMBER</label><input id="payAccount" inputmode="numeric" placeholder="Your account number"></div>
+      <div><label>BANK NAME</label><input id="payBank" placeholder="Your bank"></div>
+      <div><label>WHATSAPP NUMBER</label><input id="payWhatsapp" inputmode="tel" placeholder="2348012345678"></div>
+    </div>
+    <p class="notice">These details are stored in this browser's local storage. Do not put sensitive financial information into a public JavaScript file if you need real security.</p>
+   </div>
+
+   <div class="savebar"><button class="navbtn" onclick="closeAdmin()">Close</button><button class="cta" onclick="saveAdmin()">Save changes</button></div>
+  </div>
+ </div>
+</div>
+
+<script>
+const defaults={
+ games:[
+  {id:"freefire",name:"Free Fire",publisher:"Garena",icon:"🔥",badge:"HOT",c1:"#ff7a00",c2:"#b30000",image:""},
+  {id:"roblox",name:"Roblox",publisher:"Roblox",icon:"◈",badge:"NEW",c1:"#111827",c2:"#ef4444",image:""},
+  {id:"bloodstrike",name:"Blood Strike",publisher:"NetEase Games",icon:"✦",badge:"TRENDING",c1:"#ef4444",c2:"#4c0519",image:""},
+  {id:"dls25",name:"DLS25",publisher:"First Touch Games",icon:"⚽",badge:"HOT",c1:"#2563eb",c2:"#111827",image:""},
+  {id:"fc",name:"EA FC Mobile",publisher:"EA",icon:"🏆",badge:"POPULAR",c1:"#10b981",c2:"#064e3b",image:""},
+  {id:"pubg",name:"PUBG Mobile",publisher:"KRAFTON",icon:"◉",badge:"INSTANT",c1:"#eab308",c2:"#713f12",image:""},
+  {id:"cod",name:"COD Mobile",publisher:"Activision",icon:"✚",badge:"POPULAR",c1:"#64748b",c2:"#111827",image:""},
+  {id:"delta",name:"Delta Force",publisher:"TiMi Studio",icon:"◆",badge:"NEW",c1:"#06b6d4",c2:"#172554",image:""}
+ ],
+ packages:{
+  freefire:[["100 Diamonds",1450],["310 Diamonds",4700],["520 Diamonds",5700],["1060 Diamonds",11500],["2180 Diamonds",27000]],
+  roblox:[["80 Robux",1200],["400 Robux",5500],["800 Robux",10500],["1700 Robux",21000],["4500 Robux",52000]],
+  bloodstrike:[["100 Gold",1400],["300 Gold",4000],["500 Gold",6700],["1000 Gold",13400],["2000 Gold",26800]],
+  dls25:[["900 Coins",4000],["1750 Coins",9500],["3000 Coins",16500],["5000 Coins",20000],["Season Pass",9000]],
+  fc:[["40 FC Points",590],["100 FC Points",1500],["520 FC Points",7600],["1070 FC Points",15200],["2200 FC Points",30500]],
+  pubg:[["60 UC",1300],["325 UC",6200],["660 UC",12000],["1800 UC",31000]],
+  cod:[["80 CP",1400],["420 CP",6800],["880 CP",13500],["2400 CP",34000]],
+  delta:[["60 Delta Coins",1200],["300 Delta Coins",6000],["680 Delta Coins",12100],["1280 Delta Coins",24200],["1680 Delta Coins",30200]]
+ },
+ payment:{name:"TESTING SITE",account:"",bank:"",whatsapp:"2348069845798"}
+};
+
+let data;
+try {
+  const saved = localStorage.getItem("topupzoneData");
+  data = saved ? JSON.parse(saved) : null;
+} catch(e) { data = null; }
+if (!data || !Array.isArray(data.games) || !data.packages) {
+  data = JSON.parse(JSON.stringify(defaults));
+}
+let selectedGame=null,selectedPackage=null;
+
+function save(){localStorage.setItem("topupzoneData",JSON.stringify(data))}
+function money(n){return "₦"+Number(n).toLocaleString("en-NG",{maximumFractionDigits:0})}
+function gameById(id){return data.games.find(g=>g.id===id)}
+
+function artwork(g){
+ const labels={freefire:["ANIME BATTLE","🔥"],roblox:["BLOCK WORLD","◈"],bloodstrike:["BATTLE ROYALE","✦"],dls25:["FOOTBALL","⚽"],fc:["FOOTBALL MOBILE","🏆"],pubg:["BATTLE ROYALE","◉"],cod:["TACTICAL ACTION","✚"],delta:["TACTICAL SHOOTER","◆"]};
+ const a=labels[g.id]||["GAME TOP-UP",g.icon];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${g.c1}"/><stop offset="1" stop-color="${g.c2}"/></linearGradient></defs><rect width="900" height="500" fill="url(#g)"/><circle cx="730" cy="100" r="170" fill="#fff" opacity=".08"/><circle cx="760" cy="380" r="230" fill="#000" opacity=".12"/><path d="M0 420 Q250 280 470 430 T900 350 V500 H0Z" fill="#000" opacity=".28"/><text x="55" y="95" fill="#fff" font-family="Arial,sans-serif" font-size="30" font-weight="900" letter-spacing="5">${g.name.toUpperCase()}</text><text x="55" y="440" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="800" letter-spacing="4">${a[0]}</text><text x="690" y="310" text-anchor="middle" font-size="150">${a[1]}</text></svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+}
+function renderGames(){
+ const grid=document.getElementById("gameGrid");grid.innerHTML="";
+ data.games.forEach(g=>{
+  const custom=g.image&&g.image.trim();
+  const el=document.createElement("div");el.className="game"+(selectedGame===g.id?" active":"");
+  el.innerHTML=`<div class="cover ${custom?"hasimg":""}" style="--c1:${g.c1};--c2:${g.c2}">${custom?`<img src="${esc(custom)}" alt="${esc(g.name)} banner">`:`<div class="cover-art"><span>${g.icon}</span></div>`}<span class="hot">${esc(g.badge)}</span><div class="banner-title">${esc(g.name)}</div><div class="banner-sub">${esc(g.publisher)}</div></div><div class="gamebody"><b>${esc(g.name)}</b><small>${esc(g.publisher)}</small></div>`;
+  el.onclick=()=>selectGame(g.id);grid.appendChild(el);
+ });
+}
+function selectGame(id){
+ selectedGame=id;selectedPackage=null;renderGames();
+ const g=gameById(id);document.getElementById("shop").classList.add("show");document.getElementById("gameTitle").textContent=g.name+" Top-Up";
+ document.getElementById("shop").scrollIntoView({behavior:"smooth",block:"start"});renderPackages();
+}
+function renderPackages(){
+ const box=document.getElementById("packages");box.innerHTML="";
+ (data.packages[selectedGame]||[]).forEach((p,i)=>{
+  const b=document.createElement("button");b.className="pkg"+(selectedPackage===i?" selected":"");
+  b.innerHTML=`<b>${esc(p[0])}</b><span>${money(p[1])}</span>`;
+  b.onclick=()=>{selectedPackage=i;renderPackages();updateSummary()};box.appendChild(b);
+ });updateSummary();
+}
+function updateSummary(){
+ const s=document.getElementById("summary"),hint=document.getElementById("paymentHint");
+ if(selectedGame==null||selectedPackage==null){s.textContent="Select a package above";hint.textContent="";return}
+ const p=data.packages[selectedGame][selectedPackage];s.textContent=`${gameById(selectedGame).name} • ${p[0]} • ${money(p[1])}`;
+ hint.textContent=data.payment.account?`Payment account: ${data.payment.bank||""} ${data.payment.account}`:"Payment details available after order confirmation.";
+}
+function clearSelection(){selectedGame=null;selectedPackage=null;document.getElementById("shop").classList.remove("show");renderGames()}
+function orderWhatsApp(){
+ if(selectedGame==null||selectedPackage==null)return alert("Please select a game and package.");
+ const id=document.getElementById("playerId").value.trim();if(!id)return alert("Please enter your Player/User ID.");
+ const zone=document.getElementById("zoneId").value.trim();
+ const g=gameById(selectedGame),p=data.packages[selectedGame][selectedPackage];
+ const msg=`Hello TOPUPZONE!%0A%0AGame: ${encodeURIComponent(g.name)}%0APackage: ${encodeURIComponent(p[0])}%0APrice: ${encodeURIComponent(money(p[1]))}%0APlayer ID: ${encodeURIComponent(id)}%0A${zone?"Zone/Server: "+encodeURIComponent(zone):""}%0A%0APlease send payment instructions.`;
+ const number=(data.payment.whatsapp||"").replace(/\D/g,"");
+ if(!number)return alert("WhatsApp number has not been configured in Admin.");
+ location.href=`https://wa.me/${number}?text=${msg}`;
+}
+
+function renderActivity(){
+ const list=document.getElementById("activityList");list.innerHTML="";
+ const items=[
+  ["David","Free Fire","100 Diamonds"],["Daniel","Roblox","400 Robux"],["Samuel","Blood Strike","300 Gold"],["Ibrahim","EA FC Mobile","100 FC Points"],["Tobi","DLS25","500 Coins"],["Emeka","PUBG Mobile","60 UC"],["Michael","COD Mobile","80 CP"],["Joshua","Delta Force","100 Coins"],["Chinedu","Free Fire","310 Diamonds"],["Abdul","Roblox","800 Robux"],["Yusuf","Blood Strike","500 Gold"],["Victor","PUBG Mobile","325 UC"],["Daniel","DLS25","1,000 Coins"],["Henry","EA FC Mobile","500 FC Points"],["Oluwatobi","COD Mobile","420 CP"],["Femi","Free Fire","520 Diamonds"],["Musa","Roblox","1,700 Robux"],["Ebuka","Delta Force","500 Coins"],["Ikenna","Blood Strike","1,000 Gold"],["Kelechi","PUBG Mobile","660 UC"],["Samuel","COD Mobile","880 CP"],["Ahmed","Free Fire","1,060 Diamonds"]
+ ];
+ // Duplicate the cards so the horizontal animation loops smoothly.
+ [...items,...items].forEach(x=>{const d=document.createElement("div");d.className="activity-card";d.innerHTML=`<div class="avatar">${x[0][0]}</div><div><b>${x[0]} just ordered ${x[2]}</b><small>${x[1]} • Sample/demo activity</small></div>`;list.appendChild(d)});
+}
+function openAdmin(){document.getElementById("adminModal").classList.add("open");document.getElementById("loginArea").classList.remove("hidden");document.getElementById("adminArea").classList.add("hidden");document.getElementById("adminPass").value=""}
+function closeAdmin(){document.getElementById("adminModal").classList.remove("open")}
+function loginAdmin(){
+ if(document.getElementById("adminPass").value!=="venom")return alert("Incorrect password.");
+ document.getElementById("loginArea").classList.add("hidden");document.getElementById("adminArea").classList.remove("hidden");populateAdmin();renderAdminPrices();
+}
+function populateAdmin(){
+ const s=document.getElementById("adminGame");s.innerHTML=data.games.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join("");
+ document.getElementById("payName").value=data.payment.name||"";document.getElementById("payAccount").value=data.payment.account||"";
+ document.getElementById("payBank").value=data.payment.bank||"";document.getElementById("payWhatsapp").value=data.payment.whatsapp||"";
+ const gr=document.getElementById("gameRows");gr.innerHTML="";
+ data.games.forEach(g=>{const r=document.createElement("div");r.className="panel";r.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label>${esc(g.name)} banner image URL</label><input data-img="${g.id}" value="${esc(g.image||"")}" placeholder="https://.../banner.jpg"></div><div><label>Badge</label><input data-badge="${g.id}" value="${esc(g.badge||"")}" placeholder="HOT"></div></div><div style="margin-top:10px;border-radius:14px;overflow:hidden;height:100px;background:linear-gradient(135deg,${g.c1},${g.c2)}"><img src="${g.image?esc(g.image):artwork(g)}" style="width:100%;height:100%;object-fit:cover" alt=""></div>`;gr.appendChild(r)});
+}
+function renderAdminPrices(){
+ const id=document.getElementById("adminGame").value,rows=document.getElementById("priceRows");rows.innerHTML="";
+ (data.packages[id]||[]).forEach((p,i)=>addPriceRow(p[0],p[1],i));
+}
+function addPriceRow(name="",price="",index=null){
+ const rows=document.getElementById("priceRows"),r=document.createElement("div");r.className="row";
+ r.innerHTML=`<input class="pname" value="${esc(name)}" placeholder="Package name"><input class="pprice" type="number" value="${price}" placeholder="Price"><button onclick="this.parentElement.remove()">×</button>`;
+ rows.appendChild(r);
+}
+function addPackage(){addPriceRow()}
+function adminTab(id,btn){document.querySelectorAll(".adminsection").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on");document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));btn.classList.add("on")}
+function saveAdmin(){
+ const id=document.getElementById("adminGame").value;
+ data.packages[id]=[...document.querySelectorAll("#priceRows .row")].map(r=>[r.querySelector(".pname").value.trim(),Number(r.querySelector(".pprice").value||0)]).filter(p=>p[0]);
+ document.querySelectorAll("[data-img]").forEach(x=>{const g=gameById(x.dataset.img);if(g)g.image=x.value.trim()});
+ document.querySelectorAll("[data-badge]").forEach(x=>{const g=gameById(x.dataset.badge);if(g)g.badge=x.value.trim()});
+ data.payment={name:document.getElementById("payName").value.trim(),account:document.getElementById("payAccount").value.trim(),bank:document.getElementById("payBank").value.trim(),whatsapp:document.getElementById("payWhatsapp").value.trim()};
+ save();renderGames();renderActivity();if(selectedGame)renderPackages();alert("Saved successfully on this device.");
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+try {
+  renderGames();
+  renderActivity();
+} catch (e) {
+  console.error("TOPUPZONE initialization error:", e);
+  const grid=document.getElementById("gameGrid");
+  if(grid) grid.innerHTML='<div style="padding:20px;color:#fff;background:#151925;border:1px solid #252b3a;border-radius:16px">TOPUPZONE is loading. Please refresh the page.</div>';
+}
+</script>
+</body>
+</html>
